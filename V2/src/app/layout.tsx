@@ -82,7 +82,7 @@ import { Bowlby_One_SC, DM_Mono } from "next/font/google";
  import { SVGFilters } from "@/components/SVGFilters"; 
  import { createClient } from "@/prismicio"; 
  import { CartProvider } from "@/app/context/CartContext"; 
- import Header from "@/components/Header";
+//  import Header from "@/components/Header";
 
  const bowlby = Bowlby_One_SC({ 
   subsets: ["latin"],

@@ -4,13 +4,22 @@ import Link from "next/link";
 import { ButtonLink } from "./ButtonLink";
 import { Logo } from "./Logo";
 import { PrismicNextLink } from "@prismicio/next";
-import { usePathname } from "next/navigation";
 import { useCart } from "@/app/context/CartContext";
+import { LinkField } from "@prismicio/client";
 
-export default function Header({ settings }: any) {
+// Define proper types using Prismic's types
+interface NavigationItem {
+  link: LinkField;
+}
+
+interface HeaderSettings {
+  data: {
+    navigation: NavigationItem[];
+  };
+}
+
+export default function Header({ settings }: { settings: HeaderSettings }) {
   const { cartItems } = useCart();
-   const pathname = usePathname(); // ✅ Get current route path
-
 
   return (
     <header className="header absolute left-0 right-0 top-0 z-50 ~h-32/48 ~px-4/6 ~py-4/6 hd:h-32">
@@ -25,14 +34,13 @@ export default function Header({ settings }: any) {
           className="col-span-full row-start-2 md:col-span-1 md:col-start-2 md:row-start-1"
         >
           <ul className="flex flex-wrap items-center justify-center gap-8">
-            {settings.data.navigation.map((item: any) => (
-              <li key={item.link.text}>
+            {settings.data.navigation.map((item: NavigationItem, index: number) => (
+              <li key={index}>
                 <PrismicNextLink field={item.link} className="~text-lg/xl" />
               </li>
             ))}
           </ul>
         </nav>
-
 
         <div className="justify-self-end">
           <ButtonLink href="/cart" icon="cart" color="purple" aria-label="Cart">

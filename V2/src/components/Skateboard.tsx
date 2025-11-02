@@ -33,7 +33,9 @@ type GLTFResult = GLTF & {
     Truck1: THREE.Mesh;
     Truck2: THREE.Mesh;
   };
-  materials: object;
+  materials: {
+    [key: string]: THREE.Material;
+  };
 };
 
 export function Skateboard({
@@ -48,7 +50,8 @@ export function Skateboard({
 }: SkateboardProps) {
   const wheelRefs = useRef<THREE.Object3D[]>([]);
 
-  const { nodes } = useGLTF("/skateboard.gltf") as GLTFResult;
+  const gltf = useGLTF("/skateboard.gltf");
+  const { nodes } = gltf as unknown as GLTFResult;
 
   // Wheel Textures
   const wheelTextures = useTexture(wheelTextureURLs);
